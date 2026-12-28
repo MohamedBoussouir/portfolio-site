@@ -299,6 +299,134 @@
   .to-top:hover{box-shadow:0 10px 26px rgba(139,92,246,.35)}
   .to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
+  /* ---------- Responsive: phone & tablet ---------- */
+  html{-webkit-text-size-adjust:100%}
+  img{height:auto}
+  h1,h2,h3{text-wrap:balance}
+  section[id]{scroll-margin-top:88px}
+  .nav-links{margin-left:auto}
+  .nav-cta{flex-shrink:0;margin-left:0;display:inline-flex;align-items:center;min-height:44px}
+  /* Back-to-top stays fully hidden (and untappable) until scrolled */
+  .to-top{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.9);transition:opacity .35s var(--ease),transform .35s var(--spring),box-shadow .3s,visibility 0s linear .35s}
+  .to-top.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s var(--ease),transform .35s var(--spring),box-shadow .3s}
+  /* No sticky hover lifts on touch screens */
+  @media(hover:none){
+    .card:hover,.stat:hover,.meta-list li:hover,.tag:hover,.skill-tags span:hover,.common-tags span:hover{transform:none;box-shadow:none}
+    .nav-brand:hover img{transform:none}
+  }
+
+  /* Tablet: balanced grids, slimmer single-row nav */
+  @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:700px) and (max-width:900px){.stat{padding:18px}.stat .num{font-size:32px}}
+  @media(min-width:641px) and (max-width:1079px){
+    .projects .project:last-child{grid-column:1/-1;width:calc(50% - 11px);justify-self:center}
+  }
+  @media(max-width:900px){
+    .nav-inner{flex-wrap:nowrap;justify-content:space-between;gap:10px;padding:0 20px;min-height:64px}
+    .nav-links a{padding:8px 7px;font-size:13px;min-height:40px}
+    .nav-cta{padding:9px 16px!important;min-height:40px;font-size:13.5px}
+    .hero{padding:56px 0 24px}
+    .art-zone{height:360px}
+  }
+
+  /* Phone nav: brand + CTA on row 1, links spread on row 2 */
+  @media(max-width:720px){
+    section[id]{scroll-margin-top:118px}
+    .nav-inner{flex-wrap:wrap;gap:2px 12px;padding:10px 18px 6px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));min-height:auto}
+    .nav-brand{order:1;font-size:19px}
+    .nav-brand img{width:32px;height:32px}
+    .nav-cta{order:2;padding:8px 18px!important;min-height:38px}
+    .nav-links{order:3;width:100%;margin-left:0;justify-content:space-between;flex-wrap:nowrap}
+    .nav-links a{padding:8px 4px;font-size:13px;min-height:40px}
+  }
+  @media(max-width:380px){
+    .nav-links a{font-size:12px;padding:8px 2px}
+  }
+
+  /* Phone layout */
+  @media(max-width:640px){
+    .wrap{padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+    .hero{padding:36px 0 14px}
+    .hero-layout{gap:26px}
+    .greet{font-size:15px;gap:9px;margin-bottom:13px}
+    .greet img{width:34px;height:34px;flex-shrink:0}
+    h1{font-size:clamp(33px,9.8vw,42px);margin-bottom:16px}
+    .lede{font-size:15.5px}
+    .badge{border-radius:16px;padding:9px 14px 9px 12px;font-size:12.5px;line-height:1.5;align-items:flex-start;max-width:100%;margin-bottom:22px}
+    .badge .pulse{margin-top:5px}
+    .cta-row{gap:10px;margin-bottom:20px}
+    .cta-row .btn{padding:12px 14px;font-size:14.5px;min-height:50px}
+    .cta-row .btn-primary{flex:1.3}
+    .cta-row .btn-ghost{flex:1}
+    .meta-list{gap:7px}
+    .meta-list li{font-size:12.5px;padding:6px 11px;max-width:100%}
+    .art-zone{height:300px;margin-top:0}
+    .art-glow{width:260px;height:260px}
+    .art-float{scale:.86}
+    .orbit-svg{width:min(400px,94vw)}
+    .orbit-svg.o2{width:min(310px,80vw)}
+    .chip-float{font-size:11.5px;padding:7px 10px}
+    .chip-1{top:6px;left:0}
+    .chip-2{bottom:8px;right:0}
+    .stats{gap:10px;margin-top:34px}
+    .stat{padding:16px}
+    .stat .num{font-size:30px}
+    .stat .lbl{font-size:12.5px;margin-top:7px}
+    .marquee{margin-top:30px;padding:13px 0}
+    section{padding:48px 0 6px}
+    .section-head{gap:10px;margin-bottom:22px}
+    .section-head h2{white-space:normal}
+    .section-head::after{min-width:22px}
+    .section-sub{font-size:14.5px;margin:-8px 0 22px}
+    .card{padding:20px}
+    .common{padding:20px}
+    .common-tags span{font-size:12.5px;padding:6px 11px}
+    .project-visual{height:94px;margin-bottom:15px}
+    .about-layout{gap:26px}
+    .about-photo{max-width:min(320px,88vw);width:100%}
+    .about-caption{max-width:min(320px,88vw)}
+    .timeline{padding-left:24px}
+    .timeline::before{left:7px}
+    .tl-fill{left:7px}
+    .tl-dot{left:-24px;width:16px;height:16px;top:11px}
+    .tl-item{padding-bottom:26px}
+    .tl-date{font-size:12px}
+    .lang-card{padding:6px 18px}
+    .lang-row{padding:13px 0;gap:12px}
+    .lang-row b{font-size:15px}
+    .lang-row span{font-size:12px;padding:5px 10px}
+    .contact-box{padding:26px 20px;border-radius:18px}
+    .contact-actions{flex-direction:column}
+    .contact-actions .btn{width:100%}
+    footer{margin-top:40px;padding-bottom:calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .footer-inner{flex-direction:column;gap:8px}
+    .to-top{right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:46px;height:46px}
+    /* Lighter ambient effects on small screens */
+    .orb{filter:blur(56px)}
+    .orb-1{width:340px;height:340px;top:-120px;right:-90px}
+    .orb-2{width:300px;height:300px;left:-140px}
+    .orb-3{width:280px;height:280px}
+    .bg-grain{opacity:.03}
+    .card,.stat,.common,.contact-box{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  }
+
+  /* Small phones */
+  @media(max-width:400px){
+    .art-zone{height:278px}
+    .art-float{scale:.8}
+    .card{padding:18px}
+    .common{padding:18px}
+    .stat{padding:14px}
+    .stat .lbl{font-size:12px}
+    .greet{font-size:14.5px}
+  }
+
+  /* Short landscape screens: keep the sticky nav slim */
+  @media(max-height:520px) and (orientation:landscape){
+    .hero{padding:30px 0 14px}
+    .art-zone{height:300px}
+  }
+
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
@@ -334,8 +462,8 @@
       <a href="#competences">Compétences</a>
       <a href="#projets">Projets</a>
       <a href="#contact">Contact</a>
-      <a class="nav-cta" href="mailto:mohamedboussouir12@gmail.com">Discutons</a>
     </nav>
+    <a class="nav-cta" href="mailto:mohamedboussouir12@gmail.com">Discutons</a>
   </div>
 </header>
 
@@ -398,10 +526,10 @@
 
       <!-- Stats -->
       <div class="stats">
-        <div class="stat rv rv-s"><div class="num"><span class="count" data-to="3">3</span></div><div class="lbl">Applications biométriques conçues et déployées chez des clients</div></div>
-        <div class="stat rv rv-s" style="--d:1"><div class="num"><span class="count" data-to="2">2</span></div><div class="lbl">Stacks principales : Laravel &amp; MERN</div></div>
-        <div class="stat rv rv-s" style="--d:2"><div class="num"><span class="count" data-to="2">2</span></div><div class="lbl">Protocoles d’intégration ZKTeco : TCP/IP &amp; ADMS</div></div>
-        <div class="stat rv rv-s" style="--d:3"><div class="num"><span class="count" data-to="3">3</span></div><div class="lbl">Langues d’interface livrées : arabe, français, anglais</div></div>
+        <div class="stat rv rv-s"><div class="num"><span class="count" data-to="3">0</span></div><div class="lbl">Applications biométriques conçues et déployées chez des clients</div></div>
+        <div class="stat rv rv-s" style="--d:1"><div class="num"><span class="count" data-to="2">0</span></div><div class="lbl">Stacks principales : Laravel &amp; MERN</div></div>
+        <div class="stat rv rv-s" style="--d:2"><div class="num"><span class="count" data-to="2">0</span></div><div class="lbl">Protocoles d’intégration ZKTeco : TCP/IP &amp; ADMS</div></div>
+        <div class="stat rv rv-s" style="--d:3"><div class="num"><span class="count" data-to="3">0</span></div><div class="lbl">Langues d’interface livrées : arabe, français, anglais</div></div>
       </div>
 
       <!-- Skills marquee -->
