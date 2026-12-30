@@ -307,8 +307,9 @@
   .nav-links{margin-left:auto}
   .nav-cta{flex-shrink:0;margin-left:0;display:inline-flex;align-items:center;min-height:44px}
   /* Back-to-top stays fully hidden (and untappable) until scrolled */
-  .to-top{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.9);transition:opacity .35s var(--ease),transform .35s var(--spring),box-shadow .3s,visibility 0s linear .35s}
-  .to-top.show{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s var(--ease),transform .35s var(--spring),box-shadow .3s}
+  .to-top{display:none}
+  .to-top.show{display:flex;opacity:1;visibility:visible;pointer-events:auto;transform:none;animation:toTopIn .35s var(--ease)}
+  @keyframes toTopIn{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
   /* No sticky hover lifts on touch screens */
   @media(hover:none){
     .card:hover,.stat:hover,.meta-list li:hover,.tag:hover,.skill-tags span:hover,.common-tags span:hover{transform:none;box-shadow:none}
@@ -463,7 +464,7 @@
       <a href="#projets">Projets</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="nav-cta" href="mailto:mohamedboussouir12@gmail.com">Discutons</a>
+    <a class="nav-cta" href="mailto:contact@mohamedboussouir.com">Discutons</a>
   </div>
 </header>
 
@@ -714,10 +715,10 @@
         <h2>Vous recrutez un Développeur Full Stack en CDI ?</h2>
         <p>Je suis disponible immédiatement pour un poste en CDI, dans n’importe quelle ville du Maroc, sur site ou en hybride. Écrivez-moi — je réponds rapidement.</p>
         <div class="contact-actions">
-          <a class="btn btn-primary magnetic" href="mailto:mohamedboussouir12@gmail.com">Discutons par e-mail</a>
+          <a class="btn btn-primary magnetic" href="mailto:contact@mohamedboussouir.com">Discutons par e-mail</a>
           <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/mohamed-boussouir-bb22931aa/" target="_blank" rel="noopener">Me contacter sur LinkedIn ↗</a>
         </div>
-        <p class="contact-mail">E-mail direct : <a href="mailto:mohamedboussouir12@gmail.com">mohamedboussouir12@gmail.com</a> · Youssoufia, Maroc</p>
+        <p class="contact-mail">E-mail direct : <a href="mailto:contact@mohamedboussouir.com">contact@mohamedboussouir.com</a> · Youssoufia, Maroc</p>
       </div>
     </div>
   </section>
@@ -726,7 +727,7 @@
 <footer>
   <div class="wrap footer-inner">
     <span>© <span id="year"></span> Mohamed Boussouir — Développeur Full Stack (Laravel &amp; MERN)</span>
-    <span><a href="mailto:mohamedboussouir12@gmail.com">E-mail</a> · <a href="https://www.linkedin.com/in/mohamed-boussouir-bb22931aa/" target="_blank" rel="noopener">LinkedIn</a> · Youssoufia, Maroc</span>
+    <span><a href="mailto:contact@mohamedboussouir.com">E-mail</a> · <a href="https://www.linkedin.com/in/mohamed-boussouir-bb22931aa/" target="_blank" rel="noopener">LinkedIn</a> · Youssoufia, Maroc</span>
   </div>
 </footer>
 
